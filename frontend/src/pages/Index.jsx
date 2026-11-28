@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Cadastro from './Cadastro.jsx'
+import CadastroMedico from './CadastroMedico.jsx'
 import AgendaMedico from './AgendaMedico.jsx'
 import MeusHorarios from './MeusHorarios.jsx'
 import DoctorSearch from './DoctorSearch.jsx'
@@ -17,6 +18,7 @@ import { getCurrentUser } from '../services/userApi.js'
 
 const PATIENT_PAGES = new Set(['usuario', 'buscar-medico', 'consultas', 'exames', 'avaliacoes', 'meu-perfil', 'perfil-medico'])
 const DOCTOR_PAGES = new Set(['medico', 'agenda-medica', 'meus-horarios', 'pacientes', 'medico-perfil'])
+const ADMIN_PAGES = new Set(['admin'])
 
 export default function Index() {
   const [pagina, setPaginaState] = useState(() => localStorage.getItem('authToken') ? 'restoring-session' : 'login')
@@ -36,9 +38,13 @@ export default function Index() {
       .then((currentUser) => {
         setUser(currentUser)
         const savedPage = localStorage.getItem('appPage')
-        const isDoctor = currentUser.role === 'DOCTOR'
-        const validPage = isDoctor ? DOCTOR_PAGES.has(savedPage) : PATIENT_PAGES.has(savedPage)
-        setPagina(validPage ? savedPage : (isDoctor ? 'medico' : 'usuario'))
+        const rolePages = currentUser.role === 'DOCTOR'
+          ? DOCTOR_PAGES
+          : currentUser.role === 'ADMIN' ? ADMIN_PAGES : PATIENT_PAGES
+        const defaultPage = currentUser.role === 'DOCTOR'
+          ? 'medico'
+          : currentUser.role === 'ADMIN' ? 'admin' : 'usuario'
+        setPagina(rolePages.has(savedPage) ? savedPage : defaultPage)
       })
       .catch((error) => {
         if (error.name !== 'AbortError') {
@@ -56,7 +62,9 @@ export default function Index() {
     localStorage.setItem('authToken', authResponse.token)
     setUser(authResponse.user)
     localStorage.setItem('patientSection', 'inicio')
-    setPagina(authResponse.user.role === 'DOCTOR' ? 'medico' : 'usuario')
+    setPagina(authResponse.user.role === 'DOCTOR'
+      ? 'medico'
+      : authResponse.user.role === 'ADMIN' ? 'admin' : 'usuario')
   }
 
   function handleLogout() {
@@ -83,6 +91,10 @@ export default function Index() {
 
   if (pagina === 'cadastro') {
     return <Cadastro onVoltar={() => setPagina('login')} />
+  }
+
+  if (pagina === 'admin' && user?.role === 'ADMIN') {
+    return <CadastroMedico user={user} onLogout={handleLogout} />
   }
 
   if (pagina === 'usuario') {

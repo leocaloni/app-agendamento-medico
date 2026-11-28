@@ -88,3 +88,10 @@ export function updateDoctorProfile(profile) {
     body: JSON.stringify(profile),
   })
 }
+
+export function createDoctor(doctor) {
+  return request('/api/admin/users/doctors', {
+    method: 'POST',
+    body: JSON.stringify(doctor),
+  })
+}

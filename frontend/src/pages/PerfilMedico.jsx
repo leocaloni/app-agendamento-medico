@@ -13,6 +13,7 @@ export default function PerfilMedico({ user, onLogout, onBack }) {
     city: '',
     state: '',
     address: '',
+    consultationPrice: '',
     specialtyIds: [],
     acceptedPlanIds: [],
   })
@@ -40,6 +41,7 @@ export default function PerfilMedico({ user, onLogout, onBack }) {
           city: doctorProfile.city || '',
           state: doctorProfile.state || '',
           address: doctorProfile.address || '',
+          consultationPrice: String(doctorProfile.consultationPrice ?? ''),
           specialtyIds: doctorProfile.specialties.map((specialty) => specialty.id),
           acceptedPlanIds: doctorProfile.acceptedPlans.map((plan) => plan.id),
         })
@@ -87,6 +89,7 @@ export default function PerfilMedico({ user, onLogout, onBack }) {
         city: form.city.trim() || null,
         state: form.state.trim() || null,
         address: form.address.trim() || null,
+        consultationPrice: Number(form.consultationPrice),
         specialtyIds: form.specialtyIds,
         acceptedPlanIds: form.acceptedPlanIds,
       })
@@ -158,6 +161,14 @@ export default function PerfilMedico({ user, onLogout, onBack }) {
             <label>
               <span>Endereço de atendimento</span>
               <input type="text" value={form.address} onChange={(event) => updateField('address', event.target.value)} maxLength={255} />
+            </label>
+
+            <label>
+              <span>Preço da consulta particular (R$)</span>
+              <input type="number" value={form.consultationPrice}
+                onChange={(event) => updateField('consultationPrice', event.target.value)}
+                min="0" step="0.01" required />
+              <small className="doctor-edit-hint">O valor é registrado no agendamento; o sistema não processa pagamentos.</small>
             </label>
 
             <fieldset className="doctor-edit-fieldset">

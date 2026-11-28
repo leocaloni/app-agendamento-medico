@@ -37,7 +37,9 @@ export default function LoginForm({ onSubmit, onRegister, expectedRole = 'PATIEN
         throw new Error(data?.message || 'E-mail ou senha inválidos.')
       }
       if (data?.user?.role !== expectedRole) {
-        const roleLabel = expectedRole === 'DOCTOR' ? 'médicos' : 'pacientes'
+        const roleLabel = expectedRole === 'DOCTOR'
+          ? 'médicos'
+          : expectedRole === 'ADMIN' ? 'administradores' : 'pacientes'
         throw new Error(`Esta área de acesso é exclusiva para ${roleLabel}.`)
       }
 

@@ -19,6 +19,7 @@
 .doctor-edit-identity span { color: #5f7387; font-size: 11px; }
 .doctor-edit-form label { display: grid; gap: 6px; }
 .doctor-edit-form label > span { color: #4f6b83; font-size: 11px; }
+.doctor-edit-hint { color: #71859a; font-size: 10px; }
 .doctor-edit-form input, .doctor-edit-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #dce6ef; border-radius: 6px; color: #3a5a78; font: 400 13px 'Poppins', sans-serif; background: #fff; outline: none; resize: vertical; }
 .doctor-edit-form input { height: 42px; padding: 0 12px; }
 .doctor-edit-form input:focus, .doctor-edit-form textarea:focus { border-color: #80bce8; }

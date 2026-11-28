@@ -118,8 +118,9 @@ Aplicação React de página única. A navegação entre telas é feita por esta
 
 | Tela | Arquivo | O que faz |
 |---|---|---|
-| Login | `Login.jsx` + `LoginForm.jsx` | Entra com e-mail e senha (`POST /api/auth/login`) e leva o usuário para a área do paciente ou do médico, conforme o perfil |
+| Login | `Login.jsx` + `LoginForm.jsx` | Entra com e-mail e senha (`POST /api/auth/login`) e leva o usuário para a área do paciente, médico ou administrador, conforme o perfil |
 | Cadastro | `Cadastro.jsx` | Cria conta de paciente com nome, e-mail, senha, CPF, data de nascimento e telefone (`POST /api/auth/register`) |
+| Cadastro de médico | `CadastroMedico.jsx` | Disponível no acesso administrativo; cria a conta e o perfil profissional do médico (`POST /api/admin/users/doctors`) |
 
 **Área do paciente**
 
@@ -160,7 +161,7 @@ O backend já oferece estas funcionalidades, mas elas ainda não têm tela:
 - **Edição de perfil:** do paciente (dados e convênio) e do médico (perfil, preço e horário de atendimento)
 - **Ações do médico na consulta:** concluir, marcar falta e registrar anotações
 - **Cancelamento de consulta** e agendamento de **retorno**
-- **Painel do administrador:** especialidades, convênios e cadastro de médicos
+- **Administração de especialidades e convênios:** a API possui essas rotas, mas ainda não há telas de gerenciamento no frontend
 - "Esqueci minha senha" e login com Google / Gov.br (apenas visuais)
 
 ## Estrutura do projeto

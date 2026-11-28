@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stethoscope, UserRound } from 'lucide-react'
+import { ShieldCheck, Stethoscope, UserRound } from 'lucide-react'
 import LoginForm from '../components/LoginForm.jsx'
 import LoginButton from '../components/LoginButton.jsx'
 import TervisBrand from '../components/TervisBrand.jsx'
@@ -8,6 +8,7 @@ import './login.css'
 export default function Login({ onLogin, onRegister }) {
   const [accessRole, setAccessRole] = useState('PATIENT')
   const isDoctorLogin = accessRole === 'DOCTOR'
+  const isAdminLogin = accessRole === 'ADMIN'
 
   return (
     <main className="login-page">
@@ -28,21 +29,35 @@ export default function Login({ onLogin, onRegister }) {
         <section className="login-panel" aria-labelledby="login-heading">
           <div className="login-panel-content">
             <TervisBrand className="login-form-brand" />
-            <h2 id="login-heading">{isDoctorLogin ? 'Acesso médico' : 'Entre na sua conta'}</h2><br />
+            <h2 id="login-heading">
+              {isDoctorLogin ? 'Acesso médico' : isAdminLogin ? 'Acesso administrativo' : 'Entre na sua conta'}
+            </h2><br />
             <LoginForm
               onSubmit={onLogin}
               onRegister={onRegister}
               expectedRole={accessRole}
-              showRegister={!isDoctorLogin}
+              showRegister={accessRole === 'PATIENT'}
             />
             <LoginButton
               className="login-role-button"
               type="button"
-              onClick={() => setAccessRole(isDoctorLogin ? 'PATIENT' : 'DOCTOR')}
+              onClick={() => setAccessRole(accessRole === 'PATIENT' ? 'DOCTOR' : 'PATIENT')}
             >
-              {isDoctorLogin ? <UserRound size={17} aria-hidden="true" /> : <Stethoscope size={17} aria-hidden="true" />}
-              {isDoctorLogin ? 'Voltar para acesso de paciente' : 'Acesso para médicos'}
+              {accessRole === 'PATIENT'
+                ? <Stethoscope size={17} aria-hidden="true" />
+                : <UserRound size={17} aria-hidden="true" />}
+              {accessRole === 'PATIENT' ? 'Acesso para médicos' : 'Voltar para acesso de paciente'}
             </LoginButton>
+            {!isAdminLogin && (
+              <LoginButton
+                className="login-role-button"
+                type="button"
+                onClick={() => setAccessRole('ADMIN')}
+              >
+                <ShieldCheck size={17} aria-hidden="true" />
+                Acesso administrativo
+              </LoginButton>
+            )}
             <p className="login-terms">Ao continuar, você concorda com nossos termos de uso e política de privacidade.</p>
           </div>
         </section>
