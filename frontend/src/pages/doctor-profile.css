@@ -21,6 +21,8 @@
 .appointment-time-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .appointment-form { display: grid; gap: 13px; }
 .appointment-form h2 { margin-bottom: 0; }
+.appointment-price { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -3px 0 0; padding: 10px 11px; border: 1px solid #dcebe4; border-radius: 6px; color: #5b7690; background: #f2fbf7; font-size: 10px; }
+.appointment-price strong { color: #287a5c; font-size: 14px; font-weight: 600; }
 .appointment-form label { display: grid; gap: 6px; color: #5b7690; font-size: 10px; }
 .appointment-form select, .appointment-form textarea { width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid #dce6ef; border-radius: 6px; outline: 0; color: #3a5a78; background: #fff; font: 400 11px 'Poppins', sans-serif; }
 .appointment-form select:focus, .appointment-form textarea:focus { border-color: #80bce8; box-shadow: 0 0 0 3px rgba(36, 119, 200, .1); }

@@ -269,6 +269,10 @@ export default function DoctorProfile({ doctorId, user, onLogout, onBack }) {
 
               <form className="appointment-form" onSubmit={handleSubmit}>
                 <h2>Solicitar consulta</h2>
+                <p className="appointment-price">
+                  <span>Consulta particular</span>
+                  <strong>{formatCurrency(doctor.consultationPrice)}</strong>
+                </p>
                 <label>
                   <span>Especialidade</span>
                   <select value={selectedSpecialtyId} onChange={(event) => setSelectedSpecialtyId(event.target.value)} required>

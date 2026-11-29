@@ -17,6 +17,10 @@ function initials(fullName) {
   return fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
 }
 
+function formatCurrency(value) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0))
+}
+
 export default function DoctorSearch({ user, onLogout, onNavigate, onSelectDoctor }) {
   const [filters, setFilters] = useState(initialFilters)
   const [specialties, setSpecialties] = useState([])
@@ -173,6 +177,10 @@ export default function DoctorSearch({ user, onLogout, onNavigate, onSelectDocto
                 {doctor.bio && <p className="doctor-result-bio">{doctor.bio}</p>}
 
                 <div className="doctor-result-details">
+                  <div>
+                    <span className="doctor-detail-label">Consulta particular</span>
+                    <strong className="doctor-result-price">{formatCurrency(doctor.consultationPrice)}</strong>
+                  </div>
                   <div>
                     <span className="doctor-detail-label">Convênios</span>
                     <div className="doctor-result-tags">
