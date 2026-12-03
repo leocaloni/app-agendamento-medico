@@ -202,7 +202,7 @@ Aplicação React de página única. A navegação entre telas é feita por esta
 | Início | `TelaMedico.jsx` | Resumo do dia e a agenda de hoje |
 | Agenda geral | `AgendaMedico.jsx` | Calendário mensal; ao escolher um dia, lista as consultas dele |
 
-**Componentes compartilhados** (`src/components/`): `Navbar` (menu lateral com saída da conta), `TervisBrand` (logo), `PatientCancellationNotice` (aviso de consultas futuras canceladas ainda não reconhecidas; dispensa salva neste navegador/app, sem notificação push) e os componentes do formulário de login.
+**Componentes compartilhados** (`src/components/`): `Navbar` (menu lateral com saída da conta), `TervisBrand` (logo), `PatientCancellationNotice` (aviso de consultas futuras canceladas ainda não reconhecidas; consulta a API a cada 5 segundos enquanto o app está visível, dispensa salva neste navegador/app, sem notificação push) e os componentes do formulário de login.
 
 **Serviços** (`src/services/`): `doctorApi.js` (catálogos, busca, perfil, disponibilidade e agendamento) e `appointmentApi.js` (consultas e avaliações do usuário logado).
 

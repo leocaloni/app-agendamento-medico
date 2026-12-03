@@ -43,11 +43,6 @@ function isFutureScheduled(appointment) {
   return appointment.status === 'SCHEDULED' && new Date(appointment.startAt).getTime() > Date.now()
 }
 
-function canCancel(appointment) {
-  return isFutureScheduled(appointment)
-    && new Date(appointment.startAt).getTime() - Date.now() >= 24 * 60 * 60 * 1000
-}
-
 export default function MinhasConsultas({ user, onLogout, onNavigate }) {
   const [appointments, setAppointments] = useState([])
   const [reviews, setReviews] = useState([])
@@ -313,11 +308,6 @@ export default function MinhasConsultas({ user, onLogout, onNavigate }) {
               <h2 id="cancel-appointment-title">Cancelar consulta?</h2>
               <p>Você está cancelando a consulta com <strong>{cancellingAppointment.doctorName}</strong> em{' '}
                 <strong>{formatDate(cancellingAppointment.startAt)} às {formatTime(cancellingAppointment.startAt)}</strong>.</p>
-              {!canCancel(cancellingAppointment) && (
-                <p className="appointment-cancel-warning">
-                  O cancelamento só pode ser confirmado com pelo menos 24 horas de antecedência.
-                </p>
-              )}
               <label>
                 <span>Motivo (opcional)</span>
                 <textarea value={cancelReason} onChange={(event) => setCancelReason(event.target.value)}
@@ -328,7 +318,7 @@ export default function MinhasConsultas({ user, onLogout, onNavigate }) {
                   Voltar
                 </button>
                 <button type="button" className="appointment-cancel-confirm" onClick={confirmCancellation}
-                  disabled={isCancelling || !canCancel(cancellingAppointment)}>
+                  disabled={isCancelling}>
                   {isCancelling ? 'Cancelando...' : 'Confirmar cancelamento'}
                 </button>
               </div>

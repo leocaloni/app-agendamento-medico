@@ -4,6 +4,7 @@ import { getPendingCancellationNotices, markCancellationNoticesSeen } from '../s
 import './patient-cancellation-notice.css'
 
 const CLINIC_TIME_ZONE = 'America/Sao_Paulo'
+const NOTICE_POLL_INTERVAL_MS = 5000
 
 function formatDay(instant) {
   return new Intl.DateTimeFormat('pt-BR', {
@@ -26,14 +27,38 @@ export default function PatientCancellationNotice({ user, onNavigate }) {
 
   useEffect(() => {
     const controller = new AbortController()
+    let isMounted = true
+    let requestInProgress = false
 
-    getAllMyAppointments(controller.signal)
-      .then((data) => setAppointments(getPendingCancellationNotices(data, user.id)))
-      .catch((loadError) => {
-        if (loadError.name !== 'AbortError') setError(loadError.message)
-      })
+    async function refreshNotices() {
+      if (requestInProgress || document.visibilityState !== 'visible') return
+      requestInProgress = true
 
-    return () => controller.abort()
+      try {
+        const data = await getAllMyAppointments(controller.signal)
+        if (isMounted) {
+          setAppointments(getPendingCancellationNotices(data, user.id))
+          setError('')
+        }
+      } catch (loadError) {
+        if (isMounted && loadError.name !== 'AbortError') setError(loadError.message)
+      } finally {
+        requestInProgress = false
+      }
+    }
+
+    refreshNotices()
+    const intervalId = window.setInterval(refreshNotices, NOTICE_POLL_INTERVAL_MS)
+    window.addEventListener('focus', refreshNotices)
+    document.addEventListener('visibilitychange', refreshNotices)
+
+    return () => {
+      isMounted = false
+      window.clearInterval(intervalId)
+      window.removeEventListener('focus', refreshNotices)
+      document.removeEventListener('visibilitychange', refreshNotices)
+      controller.abort()
+    }
   }, [user.id])
 
   function dismissNotices() {

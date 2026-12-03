@@ -254,13 +254,23 @@ class AppointmentServiceTest {
         }
 
         @Test
-        @DisplayName("paciente nao cancela com menos de 24h de antecedencia")
-        void patientCannotCancelLate() {
+        @DisplayName("paciente cancela com menos de 24h de antecedencia")
+        void patientCanCancelLate() {
             Appointment appointment = existing(Instant.now().plus(23, ChronoUnit.HOURS), AppointmentStatus.SCHEDULED);
+
+            AppointmentResponse response = appointmentService.cancel(appointment.getId(), null);
+
+            assertThat(response.status()).isEqualTo(AppointmentStatus.CANCELLED);
+        }
+
+        @Test
+        @DisplayName("paciente nao cancela consulta cujo horario ja passou")
+        void patientCannotCancelPastAppointment() {
+            Appointment appointment = existing(Instant.now().minus(1, ChronoUnit.HOURS), AppointmentStatus.SCHEDULED);
 
             assertThatThrownBy(() -> appointmentService.cancel(appointment.getId(), null))
                     .isInstanceOf(BusinessException.class)
-                    .hasMessageContaining("24 horas");
+                    .hasMessageContaining("apos o horario agendado");
             assertThat(appointment.getStatus()).isEqualTo(AppointmentStatus.SCHEDULED);
         }
 
