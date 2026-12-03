@@ -204,7 +204,6 @@ export default function DoctorProfile({ doctorId, user, onLogout, onBack }) {
             <p>CONSULTA AGENDADA</p>
             <h1>Horário reservado com {doctor.fullName}</h1>
             <span>{formatDay(clinicDateKey(confirmation.startAt))} · {formatTime(confirmation.startAt)}</span>
-            <small>A forma de pagamento foi registrada. O pagamento não foi processado por esta tela.</small>
             <button type="button" onClick={onBack}>Voltar à busca</button>
           </section>
         ) : (
