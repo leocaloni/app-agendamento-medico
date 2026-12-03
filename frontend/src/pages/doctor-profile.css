@@ -96,4 +96,13 @@
   .booking-modal { padding: 18px; }
   .booking-modal-details p { align-items: flex-start; flex-direction: column; gap: 2px; }
   .booking-modal-details span { text-align: left; }
+  .appointment-date, .appointment-time { min-height: 44px; }
+  .appointment-submit, .appointment-confirmation button { min-height: 48px; }
+}
+
+@media (max-width: 420px) {
+  .booking-modal-backdrop { align-items: end; padding: 10px; }
+  .booking-modal { width: 100%; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  .booking-modal-actions { flex-direction: column-reverse; }
+  .booking-modal-actions button { min-height: 44px; }
 }

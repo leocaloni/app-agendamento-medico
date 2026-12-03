@@ -3,8 +3,7 @@ import { LockKeyhole, Mail } from 'lucide-react'
 import LoginButton from './LoginButton.jsx'
 import LoginField from './LoginField.jsx'
 import SocialLoginButton from './SocialLoginButton.jsx'
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+import { API_BASE_URL } from '../services/apiConfig.js'
 
 export default function LoginForm({ onSubmit, onRegister, expectedRole = 'PATIENT', showRegister = true }) {
   const [credentials, setCredentials] = useState({ email: '', password: '' })

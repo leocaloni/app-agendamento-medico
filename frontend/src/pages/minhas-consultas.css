@@ -59,6 +59,14 @@
   .appointment-history-item { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 13px; }
   .appointment-history-date { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; padding: 0 0 8px; border-right: 0; border-bottom: 1px solid #edf2f7; }
   .appointment-history-date strong { font-size: 12px; }
-  .appointment-history-actions { grid-column: 2; grid-row: 2; }
+  .appointment-history-actions { grid-column: 1 / -1; grid-row: auto; display: flex; flex-wrap: wrap; align-items: center; justify-items: start; }
+  .appointment-history-actions button { min-height: 40px; }
   .appointment-review-form { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .appointment-cancel-modal-backdrop { align-items: end; padding: 10px; }
+  .appointment-cancel-modal { width: 100%; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 17px; }
+  .appointment-cancel-actions { flex-direction: column-reverse; }
+  .appointment-cancel-actions button { min-height: 44px; }
 }

@@ -60,10 +60,11 @@
   .doctor-home-title { align-items: flex-start; flex-direction: column; gap: 8px; }
   .doctor-home-content h1 { font-size: 20px; }
   .doctor-open-calendar { margin-top: -5px; }
-  .doctor-home-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-  .doctor-stat-card { min-height: 121px; gap: 4px; padding: 11px; }
+  .doctor-home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .doctor-stat-card { min-height: 105px; gap: 4px; padding: 12px; }
+  .doctor-stat-card:last-child { grid-column: 1 / -1; }
   .doctor-stat-icon { width: 29px; height: 29px; }
-  .doctor-stat-card strong { font-size: 21px; }
+  .doctor-stat-card strong { font-size: 22px; }
   .doctor-stat-card > span:not(.doctor-stat-icon) { font-size: 10px; }
   .doctor-stat-card small { font-size: 8px; }
   .doctor-agenda-heading { padding: 14px; }

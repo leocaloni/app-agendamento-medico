@@ -11,10 +11,15 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
-body { min-height: 100vh; }
+html, body, #root { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; }
 button { font: inherit; }
 a { color: inherit; text-decoration: none; }
+
+@media (max-width: 760px) {
+  input, select, textarea { font-size: max(16px, 1em); }
+  button { touch-action: manipulation; }
+}
 
 .doctor-home-header .tervis-brand,
 .doctor-calendar-header .tervis-brand,

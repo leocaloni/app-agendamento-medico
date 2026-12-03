@@ -91,4 +91,15 @@
   .doctor-calendar-grid { gap: 4px; }
   .doctor-calendar-day { font-size: 11px; }
   .doctor-calendar-month-nav { align-self: stretch; justify-content: space-between; }
+  .doctor-calendar-day, .doctor-calendar-empty-cell { min-height: 40px; aspect-ratio: auto; }
+  .doctor-calendar-month-nav button { width: 40px; height: 40px; }
+  .doctor-action-btn { min-height: 40px; font-size: 11px; }
+  .doctor-calendar-logout { min-height: 40px; }
+}
+
+@media (max-width: 420px) {
+  .doctor-cancel-modal-backdrop { align-items: end; padding: 10px; }
+  .doctor-cancel-modal, .doctor-return-modal { width: 100%; max-height: calc(100dvh - 20px); overflow-y: auto; padding: 17px; }
+  .doctor-cancel-modal-actions, .doctor-return-modal-actions { flex-direction: column-reverse; }
+  .doctor-cancel-modal-actions button, .doctor-return-modal-actions button { min-height: 44px; }
 }

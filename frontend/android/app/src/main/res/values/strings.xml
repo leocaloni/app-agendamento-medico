@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tervis</string>
+    <string name="title_activity_main">Tervis</string>
+    <string name="package_name">com.tervis.agendamento</string>
+    <string name="custom_url_scheme">com.tervis.agendamento</string>
+</resources>

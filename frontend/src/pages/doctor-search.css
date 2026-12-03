@@ -63,4 +63,6 @@
   .doctor-result-title h2 { font-size: 12px; }
   .doctor-result-title p { line-height: 1.5; }
   .doctor-result-details { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .doctor-filter-input, .doctor-search-filters select { min-height: 44px; }
+  .doctor-view-profile { min-height: 42px; }
 }

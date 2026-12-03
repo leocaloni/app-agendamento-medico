@@ -1,0 +1,8 @@
+{
+  "appId": "com.tervis.agendamento",
+  "appName": "Tervis",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

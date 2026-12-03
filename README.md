@@ -10,7 +10,7 @@ Projeto acadêmico (PII — Instituto Mauá de Tecnologia).
 |---|---|
 | Backend | Java 21, Spring Boot 4.1 (Web, Data JPA, Security, Validation), JWT (jjwt 0.12), Lombok, springdoc-openapi |
 | Banco | PostgreSQL 16 (Docker) |
-| Frontend | React 19 + Vite |
+| Frontend | React 19 + Vite + Capacitor (Android) |
 
 ## Funcionalidades da API
 
@@ -59,6 +59,68 @@ npm run dev
 ```
 
 Acesse o endereço exibido pelo Vite no terminal.
+
+### Criar e instalar o app Android
+
+O app Android usa o mesmo frontend React, empacotado com Capacitor. A versão web continua funcionando normalmente. Para compilar o APK, instale o Android Studio com o Android SDK (API 37), além de Node.js 24 ou superior e Java 21.
+
+Na raiz do repositório, gere os arquivos web e sincronize-os com o projeto Android:
+
+```powershell
+cd frontend
+npm install
+$env:VITE_API_URL = "http://<IP-DO-COMPUTADOR>:8080"
+npm run android:build
+```
+
+O endereço da API precisa ser acessível pelo celular. Para testar na rede local, conecte o computador e o celular à mesma Wi-Fi, substitua `<IP-DO-COMPUTADOR>` pelo IPv4 do computador e permita conexões locais na porta `8080` no Firewall do Windows. O APK de depuração aceita HTTP para esse teste; um build de produção deve usar uma API publicada com HTTPS.
+
+Abra `frontend/android` no Android Studio e use **Build > Build Bundle(s) / APK(s) > Build APK(s)**. O APK de depuração será gerado em:
+
+```text
+frontend/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Transfira esse arquivo para o Android por cabo USB, Google Drive ou outro meio. No celular, abra o APK e, quando solicitado, autorize a instalação de aplicativos da fonte usada (por exemplo, o app Arquivos ou o navegador). Depois toque em **Instalar**. Também é possível instalar com um celular conectado por USB e depuração habilitada:
+
+```powershell
+cd frontend\android
+.\gradlew.bat assembleDebug
+.\gradlew.bat installDebug
+```
+
+### Executar o app Android no emulador
+
+Para demonstrar o app em um emulador Android, deixe o backend e o emulador no mesmo computador. O endereço `10.0.2.2` usado abaixo é o endereço especial pelo qual o emulador Android acessa o computador que o está executando.
+
+1. Abra o Docker Desktop. Em um terminal PowerShell na raiz do projeto, inicie o PostgreSQL e a API:
+
+   ```powershell
+   cd backend
+   docker compose up -d
+   .\mvnw.cmd spring-boot:run
+   ```
+
+   Deixe esse terminal aberto enquanto demonstra o app.
+
+2. Em outro terminal PowerShell na raiz do projeto, gere o frontend Android apontando para a API local:
+
+   ```powershell
+   cd frontend
+   npm install
+   $env:VITE_API_URL = "http://10.0.2.2:8080"
+   npm run android:build
+   cd android
+   .\gradlew.bat assembleDebug
+   ```
+
+   `npm install` só precisa ser executado novamente se as dependências do frontend tiverem mudado. O APK gerado fica em `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
+
+3. No Android Studio, abra a pasta `frontend/android` (não a subpasta `app`), aguarde a sincronização do Gradle e selecione um dispositivo virtual, por exemplo, **Medium Phone API 37.0**. Com a configuração **app** selecionada, clique no botão verde **Run (▶)**. O Android Studio iniciará o emulador, instalará o APK e abrirá o app.
+
+Se a API estiver em outro computador, substitua `10.0.2.2` pelo IPv4 desse computador, deixe ambos na mesma rede e permita conexões à porta `8080` no Firewall do Windows.
+
+> **Atenção aos dados:** o backend usa `ddl-auto: create-drop`; iniciar ou reiniciar a API recria as tabelas e os dados de demonstração são inseridos novamente. Cadastros, consultas e avaliações feitos durante a demonstração não serão preservados após reiniciar a API.
 
 ## Documentação da API (Swagger)
 
