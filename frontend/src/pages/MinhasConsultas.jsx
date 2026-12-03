@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { CalendarDays, Star, XCircle } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { cancelAppointment, createAppointmentReview, getAllMyAppointments, getMyReviews } from '../services/appointmentApi.js'
+import { markCancellationNoticesSeen } from '../services/appointmentNoticeStore.js'
 import './minhas-consultas.css'
 
 const CLINIC_TIME_ZONE = 'America/Sao_Paulo'
 const filters = [
   { id: 'upcoming', label: 'Próximas' },
   { id: 'completed', label: 'Concluídas' },
+  { id: 'cancelled', label: 'Canceladas' },
   { id: 'all', label: 'Todas' },
 ]
 
@@ -49,7 +51,11 @@ function canCancel(appointment) {
 export default function MinhasConsultas({ user, onLogout, onNavigate }) {
   const [appointments, setAppointments] = useState([])
   const [reviews, setReviews] = useState([])
-  const [activeFilter, setActiveFilter] = useState('upcoming')
+  const [activeFilter, setActiveFilter] = useState(() => {
+    const initialFilter = localStorage.getItem('appointmentsInitialFilter')
+    localStorage.removeItem('appointmentsInitialFilter')
+    return filters.some((filter) => filter.id === initialFilter) ? initialFilter : 'upcoming'
+  })
   const [reviewingId, setReviewingId] = useState(null)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
@@ -93,6 +99,7 @@ export default function MinhasConsultas({ user, onLogout, onNavigate }) {
     const now = Date.now()
     const filtered = appointments.filter((appointment) => {
       if (activeFilter === 'completed') return appointment.status === 'COMPLETED'
+      if (activeFilter === 'cancelled') return appointment.status === 'CANCELLED'
       if (activeFilter === 'upcoming') return appointment.status === 'SCHEDULED' && new Date(appointment.startAt).getTime() >= now
       return true
     })
@@ -157,18 +164,27 @@ export default function MinhasConsultas({ user, onLogout, onNavigate }) {
     if (!cancellingAppointment) return
     setIsCancelling(true)
     setError('')
+    let updatedAppointment
     try {
-      const updated = await cancelAppointment(
+      updatedAppointment = await cancelAppointment(
         cancellingAppointment.id,
         cancelReason.trim() || null,
       )
-      setAppointments((current) => current.map((item) => item.id === updated.id ? updated : item))
-      setCancellingAppointment(null)
-      setCancelReason('')
-      setSuccess('Consulta cancelada com sucesso.')
     } catch (cancelError) {
       setError(cancelError.message)
       setCancellingAppointment(null)
+      setIsCancelling(false)
+      return
+    }
+
+    setAppointments((current) => current.map((item) => item.id === updatedAppointment.id ? updatedAppointment : item))
+    setCancellingAppointment(null)
+    setCancelReason('')
+    setSuccess('Consulta cancelada com sucesso.')
+    try {
+      markCancellationNoticesSeen(user?.id, [updatedAppointment.id])
+    } catch (storageError) {
+      setError(`Consulta cancelada, mas o aviso não pôde ser marcado como visto: ${storageError.message}`)
     } finally {
       setIsCancelling(false)
     }
@@ -207,6 +223,8 @@ export default function MinhasConsultas({ user, onLogout, onNavigate }) {
           <p className="appointments-empty">
             {activeFilter === 'completed'
               ? 'Você ainda não tem consultas concluídas.'
+              : activeFilter === 'cancelled'
+                ? 'Você não tem consultas canceladas.'
               : activeFilter === 'upcoming'
                 ? 'Você não tem consultas futuras agendadas.'
                 : 'Nenhuma consulta encontrada.'}

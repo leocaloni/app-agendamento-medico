@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import PatientCancellationNotice from '../components/PatientCancellationNotice.jsx'
 import Cadastro from './Cadastro.jsx'
 import CadastroMedico from './CadastroMedico.jsx'
 import AgendaMedico from './AgendaMedico.jsx'
@@ -77,12 +78,27 @@ export default function Index() {
   }
 
   function patientNavigate(item) {
+    if (item === 'cancelled') {
+      localStorage.setItem('appointmentsInitialFilter', 'cancelled')
+      return setPagina('consultas')
+    }
     if (item === 'buscar') return setPagina('buscar-medico')
     if (item === 'consultas') return setPagina('consultas')
     if (item === 'exames') return setPagina('exames')
     if (item === 'avaliacoes') return setPagina('avaliacoes')
     if (item === 'perfil') return setPagina('meu-perfil')
     return setPagina('usuario')
+  }
+
+  function withPatientNotice(page) {
+    return (
+      <>
+        {user?.role === 'PATIENT' && (
+          <PatientCancellationNotice user={user} onNavigate={patientNavigate} />
+        )}
+        {page}
+      </>
+    )
   }
 
   if (pagina === 'restoring-session') {
@@ -98,23 +114,23 @@ export default function Index() {
   }
 
   if (pagina === 'usuario') {
-    return <TelaUsuario user={user} onLogout={handleLogout} onNavigate={patientNavigate} />
+    return withPatientNotice(<TelaUsuario user={user} onLogout={handleLogout} onNavigate={patientNavigate} />)
   }
 
   if (pagina === 'consultas') {
-    return <MinhasConsultas user={user} onLogout={handleLogout} onNavigate={patientNavigate} />
+    return withPatientNotice(<MinhasConsultas user={user} onLogout={handleLogout} onNavigate={patientNavigate} />)
   }
 
   if (pagina === 'exames') {
-    return <MeusExames user={user} onLogout={handleLogout} onNavigate={patientNavigate} />
+    return withPatientNotice(<MeusExames user={user} onLogout={handleLogout} onNavigate={patientNavigate} />)
   }
 
   if (pagina === 'avaliacoes') {
-    return <MinhasAvaliacoes user={user} onLogout={handleLogout} onNavigate={patientNavigate} />
+    return withPatientNotice(<MinhasAvaliacoes user={user} onLogout={handleLogout} onNavigate={patientNavigate} />)
   }
 
   if (pagina === 'meu-perfil') {
-    return (
+    return withPatientNotice(
       <MeuPerfil
         user={user}
         onLogout={handleLogout}
@@ -154,7 +170,7 @@ export default function Index() {
   }
 
   if (pagina === 'buscar-medico') {
-    return (
+    return withPatientNotice(
       <DoctorSearch
         user={user}
         onLogout={handleLogout}
@@ -169,7 +185,7 @@ export default function Index() {
   }
 
   if (pagina === 'perfil-medico' && selectedDoctorId) {
-    return (
+    return withPatientNotice(
       <DoctorProfile
         doctorId={selectedDoctorId}
         user={user}

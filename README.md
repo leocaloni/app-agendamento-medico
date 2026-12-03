@@ -193,7 +193,7 @@ Aplicação React de página única. A navegação entre telas é feita por esta
 | Início | `TelaUsuario.jsx` | Saudação e atalhos para buscar médico, ver o histórico e as demais seções |
 | Buscar médicos | `DoctorSearch.jsx` | Busca por nome, especialidade, convênio e avaliação mínima, com ordenação por nota ou nome e paginação |
 | Perfil do médico | `DoctorProfile.jsx` | Mostra os dados do médico, os dias e horários livres dos próximos 14 dias e o formulário de agendamento (especialidade, forma de pagamento, convênio e observação) |
-| Minhas consultas | `MinhasConsultas.jsx` | Lista as consultas com filtros (Próximas, Concluídas, Todas) e permite avaliar consultas concluídas com nota de 1 a 5 e comentário |
+| Minhas consultas | `MinhasConsultas.jsx` | Lista as consultas com filtros (Próximas, Concluídas, Canceladas, Todas) e permite avaliar consultas concluídas com nota de 1 a 5 e comentário |
 
 **Área do médico**
 
@@ -202,7 +202,7 @@ Aplicação React de página única. A navegação entre telas é feita por esta
 | Início | `TelaMedico.jsx` | Resumo do dia e a agenda de hoje |
 | Agenda geral | `AgendaMedico.jsx` | Calendário mensal; ao escolher um dia, lista as consultas dele |
 
-**Componentes compartilhados** (`src/components/`): `Navbar` (menu lateral com saída da conta), `TervisBrand` (logo) e os componentes do formulário de login.
+**Componentes compartilhados** (`src/components/`): `Navbar` (menu lateral com saída da conta), `TervisBrand` (logo), `PatientCancellationNotice` (aviso de consultas futuras canceladas ainda não reconhecidas; dispensa salva neste navegador/app, sem notificação push) e os componentes do formulário de login.
 
 **Serviços** (`src/services/`): `doctorApi.js` (catálogos, busca, perfil, disponibilidade e agendamento) e `appointmentApi.js` (consultas e avaliações do usuário logado).
 
@@ -224,7 +224,7 @@ O backend já oferece estas funcionalidades, mas elas ainda não têm tela:
 - **Avaliações:** tela própria com as avaliações já feitas (o item já aparece no menu)
 - **Edição de perfil:** do paciente (dados e convênio) e do médico (perfil, preço e horário de atendimento)
 - **Ações do médico na consulta:** concluir, marcar falta e registrar anotações
-- **Cancelamento de consulta** e agendamento de **retorno**
+- Agendamento de **retorno**
 - **Administração de especialidades e convênios:** a API possui essas rotas, mas ainda não há telas de gerenciamento no frontend
 - "Esqueci minha senha" e login com Google / Gov.br (apenas visuais)
 

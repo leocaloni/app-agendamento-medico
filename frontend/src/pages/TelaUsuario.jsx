@@ -64,7 +64,7 @@ export default function TelaUsuario({ user, onLogout, onNavigate }) {
 
     loadOverview()
     return () => controller.abort()
-  }, [])
+  }, [user?.id])
 
   const nextAppointment = useMemo(() => {
     const now = Date.now()

@@ -1,0 +1,42 @@
+.patient-cancellation-notice,
+.patient-cancellation-notice-error {
+  position: fixed;
+  z-index: 1000;
+  top: 16px;
+  left: 50%;
+  width: min(calc(100vw - 32px), 900px);
+  transform: translateX(-50%);
+  box-shadow: 0 8px 26px rgba(31, 57, 78, .16);
+}
+
+.patient-cancellation-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid #f0d2d0;
+  border-radius: 9px;
+  color: #754342;
+  background: #fff8f7;
+}
+
+.patient-cancellation-notice-copy { display: grid; gap: 7px; }
+.patient-cancellation-notice-copy > strong { color: #a13f42; font-size: 13px; font-weight: 600; }
+.patient-cancellation-notice-copy ul { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 11px; }
+.patient-cancellation-notice-copy li span { display: block; margin-top: 2px; color: #8c5a58; }
+.patient-cancellation-notice-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.patient-cancellation-notice-actions button { min-height: 34px; padding: 0 10px; border: 1px solid #e8bbb8; border-radius: 5px; color: #9c4544; background: #fff; font: 500 10px 'Poppins', sans-serif; cursor: pointer; }
+.patient-cancellation-notice-actions button:first-child { border-color: #b85251; color: #fff; background: #b85251; }
+.patient-cancellation-notice-actions button:first-child:hover { background: #a84645; }
+.patient-cancellation-notice-actions button:hover { border-color: #d88a87; }
+.patient-cancellation-notice-actions button:focus-visible { outline: 3px solid rgba(184, 82, 81, .25); outline-offset: 2px; }
+.patient-cancellation-notice-error { margin: 0; padding: 12px 16px; border: 1px solid #f0d2d0; border-radius: 8px; color: #a13f42; background: #fff8f7; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .patient-cancellation-notice { align-items: flex-start; flex-direction: column; }
+  .patient-cancellation-notice-actions { width: 100%; }
+  .patient-cancellation-notice-actions button { min-height: 40px; }
+}
