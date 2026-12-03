@@ -46,7 +46,7 @@ docker compose up -d
 
 A API sobe em `http://localhost:8080`.
 
-> O banco é recriado a cada inicialização (`ddl-auto: create-drop`) e populado automaticamente com dados de teste. Tudo que for criado durante o uso some ao reiniciar a API.
+> O Hibernate usa `ddl-auto: update`, preservando os dados ao reiniciar a API e atualizando o esquema conforme as entidades. Em um banco sem usuários, o `DevSeedRunner` insere os dados de demonstração; se já houver usuários, ele não duplica o seed. Evite `docker compose down -v`, pois esse comando remove o volume e os dados do PostgreSQL.
 
 ### 2. Iniciar o frontend
 
@@ -73,7 +73,7 @@ $env:VITE_API_URL = "http://<IP-DO-COMPUTADOR>:8080"
 npm run android:build
 ```
 
-O endereço da API precisa ser acessível pelo celular. Para testar na rede local, conecte o computador e o celular à mesma Wi-Fi, substitua `<IP-DO-COMPUTADOR>` pelo IPv4 do computador e permita conexões locais na porta `8080` no Firewall do Windows. O APK de depuração aceita HTTP para esse teste; um build de produção deve usar uma API publicada com HTTPS.
+O endereço da API precisa ser acessível pelo celular. Para testar na rede local, conecte o computador e o celular à mesma Wi-Fi, substitua `<IP-DO-COMPUTADOR>` pelo IPv4 do computador e permita conexões locais na porta `8080` no Firewall do Windows. No Android, o CapacitorHttp usa a rede nativa para acessar a API sem o bloqueio de conteúdo misto do WebView. A permissão HTTP fica limitada ao build de depuração; em produção, use uma API publicada com HTTPS.
 
 Abra `frontend/android` no Android Studio e use **Build > Build Bundle(s) / APK(s) > Build APK(s)**. O APK de depuração será gerado em:
 
@@ -120,7 +120,9 @@ Para demonstrar o app em um emulador Android, deixe o backend e o emulador no me
 
 Se a API estiver em outro computador, substitua `10.0.2.2` pelo IPv4 desse computador, deixe ambos na mesma rede e permita conexões à porta `8080` no Firewall do Windows.
 
-> **Atenção aos dados:** o backend usa `ddl-auto: create-drop`; iniciar ou reiniciar a API recria as tabelas e os dados de demonstração são inseridos novamente. Cadastros, consultas e avaliações feitos durante a demonstração não serão preservados após reiniciar a API.
+No build de depuração em Android 17 (API 37), o app solicita a permissão de acesso à rede local na primeira abertura. Autorize-a para que o app possa se conectar ao backend; se ela for negada, a conexão com a API será bloqueada.
+
+> **Atenção aos dados:** com `ddl-auto: update`, iniciar ou reiniciar a API preserva cadastros, consultas, avaliações e os dados de demonstração já existentes. O seed é inserido automaticamente se o banco ainda não tiver usuários. Não remova o volume do Docker se quiser manter os dados.
 
 ## Documentação da API (Swagger)
 

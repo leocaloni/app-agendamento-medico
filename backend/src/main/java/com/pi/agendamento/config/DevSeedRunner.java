@@ -26,7 +26,7 @@ import com.pi.agendamento.repository.HealthPlanRepository;
 import com.pi.agendamento.repository.SpecialtyRepository;
 import com.pi.agendamento.repository.UserRepository;
 
-// popula o banco de dev, que zera a cada start pelo create-drop
+// popula o banco de desenvolvimento apenas quando ainda nao ha usuarios
 @Component
 public class DevSeedRunner implements CommandLineRunner {
 

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "android:build": "npm run build && cap sync android",
+    "android:build": "node -e \"if (!process.env.VITE_API_URL) { console.error('Set VITE_API_URL before building Android.'); process.exit(1); }\" && npm run build && cap sync android",
     "android:sync": "cap sync android",
     "android:open": "cap open android",
     "preview": "vite preview"
